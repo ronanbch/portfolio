@@ -973,16 +973,11 @@ img {
 }
 
 
-/* Projets personnels : le projet principal en grand, les expérimentations en petites cartes. */
-.experiments{ align-self:stretch; display:flex; flex-direction:column; gap:1rem; margin-top:2rem; padding-top:2rem; border-top:1px solid #2B2B2B; }
-.experiments h3, .experiments p{ margin:0; }
-.experiments-intro{ color:#A4A4A4; }
-.experiments-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap:2rem; }
-.experiment{ display:flex; flex-direction:column; align-items:flex-start; gap:0.75rem; font-size:0.9rem; }
-.experiment img{ width:100%; height:auto; }
-.experiment h4{ margin:0; font-size:1rem; color:#00CFC8; }
-@media screen and (max-width: 28rem){
-	.experiments .experiment, .experiments-intro{ font-size:16px; line-height:1.6; }
-	.experiments .experiment h4, .experiments h3{ font-size:18px; }
+/* Projets personnels : le projet principal en grand. Les expérimentations reprennent
+   la carte des projets clients, sur une colonne d'un tiers. */
+.experiments{ align-self:stretch; display:flex; flex-direction:column; gap:2.5rem; margin-top:2rem; }
+.project-ia .experiments .group-projects{ flex-direction:row; flex-wrap:wrap; gap:2rem; }
+.project-ia .experiments .group-projects > .project{ flex:0 0 calc((100% - 4rem) / 3); width:auto; }
+@media screen and (max-width: 64rem){
+	.project-ia .experiments .group-projects > .project{ flex-basis:100%; max-width:30rem; }
 }
-.experiments .experiment .button{ padding:0 16px; }
