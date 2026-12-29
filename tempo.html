@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Tempo — démo avec des données fictives</title>
+  <meta name="description" content="Démo de Tempo, un prototype de suivi du temps d’écran pensé pour deux écrans. Données fictives.">
+  <link rel="stylesheet" href="tempo-demo/styles.css">
+</head>
+<body>
+  <div class="demo-banner"><span id="demoText">Démo avec des données fictives : rien n’est mesuré sur votre ordinateur.</span><a id="demoBack" href="/">← Retour au portfolio</a></div>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">T</span><span class="brand-name">Tempo<small>Démonstration</small></span></div>
+      <p class="nav-label">Suivi</p>
+      <button class="nav-button selected" data-page="session"><span>▦</span>Activité de la session</button>
+      <p class="nav-label">Historique</p>
+      <button class="nav-button" data-page="day"><span>1j</span>Jour</button>
+      <button class="nav-button" data-page="week"><span>7j</span>Semaine</button>
+      <button class="nav-button" data-page="month"><span>▦</span>Mois</button>
+      <button class="nav-button" data-page="year"><span>▤</span>Année</button>
+      <button class="nav-button" data-page="help"><span>?</span>États & confidentialité</button>
+      <div class="sidebar-note">Démonstration<br>Données fictives, rien n’est enregistré</div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><span class="crumb">Tempo</span><span class="slash">/</span><strong id="breadcrumb">Activité de la session</strong></div>
+        <div class="connection"><span class="status-dot" id="statusDot"></span><span id="connectionText">Connexion au collecteur…</span></div>
+      </header>
+
+      <section class="page" id="livePage">
+        <div class="page-heading">
+          <div><p class="eyebrow">Session expérimentale</p><h1>Activité de la session</h1><p class="subtitle" id="sessionLabel">Les compteurs démarrent quand Tempo est lancé.</p></div>
+          <div class="actions"><button class="button secondary" id="toggleCollection">Mettre en pause</button><button class="button danger hidden" id="clearData">Effacer les données</button></div>
+        </div>
+
+        <div class="privacy-banner"><span class="info-icon">ⓘ</span><div><strong>Démo</strong><span>Dans la vraie application, les titres de fenêtres et les onglets restent enregistrés sur le PC.</span></div></div>
+
+        <div class="metrics">
+          <article class="metric blue"><div class="metric-label">Fenêtre au premier plan</div><strong id="foregroundMetric">—</strong><span id="foregroundName">En attente</span></article>
+          <article class="metric cyan"><div class="metric-label">Interaction clavier/souris</div><strong id="interactionMetric">—</strong><span id="idleLabel">État d’inactivité</span></article>
+          <article class="metric amber"><div class="metric-label">Médias en lecture</div><strong id="mediaMetric">0</strong><span id="mediaLabel">Onglets en lecture détectés</span></article>
+          <article class="metric green"><div class="metric-label">Fenêtres minimisées</div><strong id="minimizedMetric">0</strong><span>Temps cumulé en état minimisé</span></article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Applications et fenêtres</h2><p>Déplie Chrome pour voir ses sites ; déplie un site pour ses onglets ouverts.</p></div><span class="session-chip" id="collectingChip">● Simulation active</span></div>
+          <div class="table-scroll"><table>
+            <thead><tr><th>Application / fenêtre / onglet</th><th>État</th><th>Premier plan</th><th>Visible</th><th>Partiel</th><th>Minimisée / masquée</th><th>Ouverte sans focus</th><th>Média</th><th>Action</th></tr></thead>
+            <tbody id="activityRows"><tr><td colspan="9" class="empty">En attente des premières données…</td></tr></tbody>
+          </table></div>
+        </section>
+
+        <section class="panel closed-applications-panel">
+          <div class="panel-heading"><div><h2>Applications fermées durant la session</h2><p>Les durées restent visibles après la fermeture de la dernière fenêtre de l’application.</p></div></div>
+          <div class="table-scroll"><table>
+            <thead><tr><th>Application / fenêtre</th><th>État</th><th>Premier plan</th><th>Visible</th><th>Partiel</th><th>Minimisée / masquée</th><th>Ouverte sans focus</th><th>Média</th><th>Action</th></tr></thead>
+            <tbody id="closedRows"><tr><td colspan="9" class="empty">Aucune application fermée durant cette session.</td></tr></tbody>
+          </table></div>
+        </section>
+
+        <div class="lower-grid">
+          <section class="panel detail-panel"><div class="panel-heading"><div><h2>Détail de la sélection</h2><p id="detailSubtitle">Sélectionne une ligne.</p></div></div><div id="detailContent" class="detail-empty">Les compteurs restent séparés et peuvent se chevaucher.</div></section>
+        </div>
+        <p class="footnote">Les compteurs commencent à zéro au lancement. Les données sont enregistrées dans <code>%LOCALAPPDATA%\Tempo\activity.jsonl</code>.</p>
+      </section>
+
+      <section class="page hidden" id="historyPage">
+        <div class="page-heading">
+          <div><p class="eyebrow">Historique expérimental</p><h1 id="historyTitle">Vue jour</h1><p class="subtitle" id="historyRange">Choisis une période.</p></div>
+          <div class="period-controls"><button class="button secondary" id="previousPeriod" type="button" aria-label="Période précédente">‹</button><input id="historyDate" type="date"><button class="button secondary" id="nextPeriod" type="button" aria-label="Période suivante">›</button><button class="button secondary" id="currentPeriod" type="button">Aujourd’hui</button></div>
+        </div>
+        <div class="history-loader" id="historyLoader" role="status">
+          <p>Chargement des informations en cours…</p>
+          <div class="loader-track"><i id="loaderBar"></i></div>
+          <span id="loaderDetail"></span>
+        </div>
+        <section class="panel history-chart-panel">
+          <div class="panel-heading"><div><h2 id="historyChartTitle">Répartition par application</h2><p id="historyChartCaption">Part du temps mesuré et durée correspondante. Clique sur Google Chrome pour voir ses sites.</p></div><div class="chart-controls"><button class="button secondary hidden" id="chartBackButton" type="button">← Toutes les applications</button><label class="chart-metric-control">Mesure <select id="chartMetric"><option value="foregroundSeconds">Premier plan</option><option value="foregroundInteractiveSeconds">Interaction clavier/souris</option></select></label></div></div>
+          <div id="historyChart" class="history-chart"><p class="empty">Chargement des données historiques…</p></div>
+        </section>
+        <section class="panel history-table-panel" id="historyParallelPanel">
+          <div class="panel-heading"><div><h2>En parallèle</h2><p id="parallelSummary">Ce qui était au premier plan, et ce qui tournait à côté.</p></div></div>
+          <div class="table-scroll"><table><thead><tr><th>Activité principale</th><th>À côté</th><th>Durée</th><th>Dont sans clavier/souris</th></tr></thead><tbody id="historyParallel"><tr><td colspan="4" class="empty">Chargement…</td></tr></tbody></table></div>
+        </section>
+        <section class="panel history-table-panel" id="historyAppsPanel">
+          <div class="panel-heading"><div><h2>Applications</h2><p>Compteurs séparés sur la période choisie.</p></div></div>
+          <div class="table-scroll"><table><thead><tr><th>Application</th><th>Premier plan</th><th>Interaction</th><th>Visible</th><th>Partiel</th><th>Minimisée</th><th>Masquée</th><th>Ouverte sans focus</th></tr></thead><tbody id="historyApps"><tr><td colspan="8" class="empty">Chargement…</td></tr></tbody></table></div>
+        </section>
+        <section class="panel history-table-panel" id="historySitesPanel">
+          <div class="panel-heading"><div><h2 id="historySitesTitle">Sites web</h2><p id="historySitesCaption">Activité des onglets observés dans Chrome.</p></div></div>
+          <div class="table-scroll"><table><thead><tr><th>Site</th><th>Onglet actif</th><th>Ouvert sans focus</th><th>Média</th></tr></thead><tbody id="historySites"><tr><td colspan="4" class="empty">Chargement…</td></tr></tbody></table></div>
+        </section>
+      </section>
+
+      <section class="page hidden" id="helpPage">
+        <div class="page-heading"><div><p class="eyebrow">Aide & confidentialité</p><h1>Comprendre les mesures</h1><p class="subtitle">Les états sont collectés séparément ; leurs durées peuvent se chevaucher.</p></div></div>
+        <section class="panel help-panel"><table class="help-table"><thead><tr><th>Mesure</th><th>Définition dans cette version</th><th>Limite connue</th></tr></thead><tbody>
+          <tr><td>Premier plan</td><td>Fenêtre sélectionnée par Windows ; une seule à la fois.</td><td>Le compteur continue aussi pendant l’inactivité ; le compteur d’interaction est séparé.</td></tr>
+          <tr><td>Interaction</td><td>Temps au premier plan avant le seuil de cinq minutes sans entrée clavier/souris.</td><td>Le seuil est expérimental et pourra être ajusté.</td></tr>
+          <tr><td>Visible</td><td>Fenêtre affichée à l’écran et non recouverte de façon notable.</td><td>La visibilité partielle est estimée à partir du chevauchement des fenêtres.</td></tr>
+          <tr><td>Partiellement recouverte</td><td>Une partie de la fenêtre est couverte par une fenêtre située au-dessus.</td><td>Les effets de transparence et certains contenus système peuvent fausser l’estimation.</td></tr>
+          <tr><td>Masquée / minimisée</td><td>Fenêtre suivie mais cachée, recouverte ou minimisée.</td><td>La visibilité partielle est estimée à partir du chevauchement des fenêtres.</td></tr>
+          <tr><td>Applications suivies</td><td>Logiciels avec une fenêtre utilisateur et onglets du navigateur.</td><td>Les processus sans fenêtre et composants techniques de Windows sont ignorés.</td></tr>
+          <tr><td>Historique jour à année</td><td>Les compteurs du journal local sont regroupés par période, application et site.</td><td>Le premier chargement indexe les données déjà enregistrées et peut prendre un court instant.</td></tr>
+          <tr><td>Onglets Chrome</td><td>Tous les onglets ouverts sont regroupés par site avec des compteurs par onglet.</td><td>L’extension Chrome doit être chargée et connectée à Tempo.</td></tr>
+          <tr><td>Sites sociaux et presse</td><td>X, Facebook, Instagram, Bluesky, Libération, Mediapart et Le Monde sont affichés au niveau du site, sans titre d’article ou de page.</td><td>Les règles de domaines sont modifiables dans le fichier <code>extension/site-categories.json</code>.</td></tr>
+          <tr><td>Mettre au premier plan</td><td>Réactive une fenêtre détectée, y compris si elle est minimisée.</td><td>Un processus sans fenêtre détectée ne peut pas être activé depuis Tempo ; Windows peut aussi refuser un changement de fenêtre.</td></tr>
+          <tr><td>Média en lecture</td><td>État de lecture exposé par les lecteurs YouTube/Twitch ; l’audio détecté est indiqué séparément.</td><td>Chrome et l’extension doivent rester installés ; recharger les pages vidéo après installation.</td></tr>
+          <tr><td>Effacer les données</td><td>Supprime le journal et son index, puis remet les compteurs de session à zéro.</td><td>L’état de collecte actif ou en pause reste inchangé ; les anciennes périodes disparaissent aussi.</td></tr>
+        </tbody></table></section>
+        <div class="privacy-banner"><span class="info-icon">ⓘ</span><div><strong>Contrôle de tes données</strong><span>Tout reste local. « Mettre en pause » arrête les compteurs sans effacer l’historique. « Effacer les données » supprime le journal et l’index historique, puis remet la session à zéro. Si Tempo est lancé avec run-tempo.ps1, fermer sa console arrête l’application ; le lancement automatique utilise un processus caché séparé.</span></div></div>
+      </section>
+    </main>
+  </div>
+  <script src="tempo-demo/demo-data.js"></script>
+  <script src="tempo-demo/app.js"></script>
+</body>
+</html>
