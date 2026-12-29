@@ -978,6 +978,7 @@ img {
 .experiments{ align-self:stretch; display:flex; flex-direction:column; gap:2.5rem; margin-top:2rem; }
 .project-ia .experiments .group-projects{ flex-direction:row; flex-wrap:wrap; gap:2rem; }
 .project-ia .experiments .group-projects > .project{ flex:0 0 calc((100% - 4rem) / 3); width:auto; }
+.project-ia .experiments .buttons-inline{ gap:.75rem; }
 @media screen and (max-width: 64rem){
 	.project-ia .experiments .group-projects > .project{ flex-basis:100%; max-width:30rem; }
 }
